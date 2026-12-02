@@ -7,7 +7,7 @@ import { breadcrumbNode, logoNode, organizationNode, webPageNode, webSiteNode } 
 // Public privacy policy. Stripe links to it from Checkout, receipts and the
 // hosted payment-recovery page, so it has to be a real URL, not a footer modal.
 // Bump UPDATED whenever the text changes in substance.
-const UPDATED = '25 November 2026';
+const UPDATED = '2 December 2026';
 
 const P = 'text-slate-600 dark:text-slate-300 leading-relaxed';
 const UL = 'list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-2 mt-3';
@@ -58,6 +58,10 @@ const PrivacyPage = () => {
           <li>Name and contact details, such as email address and phone number</li>
           <li>Company or organisation details</li>
           <li>Information you send us through contact forms, email or support requests</li>
+          <li>
+            For consultation bookings: the time you book, what you want to discuss, and the bank
+            transfer slip you send as proof of payment
+          </li>
           <li>Account data for our products: sign-in email, team members and roles</li>
           <li>
             Billing data: billing name, address, country, tax details and payment history. Card
@@ -105,6 +109,10 @@ const PrivacyPage = () => {
         </p>
         <ul className={UL}>
           <li>Stripe, which processes card payments, subscriptions, invoices and receipts</li>
+          <li>
+            Cal.com, which schedules consultation bookings and sends their confirmations and
+            reminders
+          </li>
           <li>Hosting and infrastructure providers that run our websites and products</li>
           <li>Email delivery providers that send receipts and service notices</li>
         </ul>

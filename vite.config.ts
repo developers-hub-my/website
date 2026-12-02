@@ -98,7 +98,7 @@ export default defineConfig(({ mode }) => ({
   // Expose CRM_INTAKE_CHANNEL_API (exact name, owner wants it VITE_-free) to
   // client code alongside the standard VITE_ prefix. Never widen this to ''
   // — that would leak every build-environment variable into the bundle.
-  envPrefix: ['VITE_', 'CRM_INTAKE_CHANNEL_API'],
+  envPrefix: ['VITE_', 'CRM_INTAKE_CHANNEL_API', 'CRM_BOOKING_API', 'CAL_LINK', 'CONSULTATION_BANK_'],
   build: {
     rollupOptions: {
       // Two pages: the marketing SPA and the CMS. Keeping /admin in the build

@@ -25,6 +25,7 @@ import AboutPage from './pages/AboutPage';
 import ExplorePage from './pages/ExplorePage';
 import ExploreTeaser from './components/ExploreTeaser';
 import ContactPage from './pages/ContactPage';
+import ConsultationPage from './pages/ConsultationPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
 import ServicesIndex from './pages/ServicesIndex';
@@ -128,6 +129,7 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/explore" element={<ExplorePage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/consultation" element={<ConsultationPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/services" element={<ServicesIndex />} />
