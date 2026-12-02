@@ -54,6 +54,7 @@ const navEntries: NavEntry[] = [
     children: [
       { name: 'All Services', href: '/services/' },
       { name: 'Technologies', href: '/technologies/' },
+      { name: 'Book a Consultation', href: '/consultation/' },
     ],
   },
   { name: 'Trainings', href: '/trainings/' },

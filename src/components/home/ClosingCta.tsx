@@ -26,6 +26,13 @@ const ClosingCta = () => (
           Talk to us
           <ArrowRight className="ml-2 w-5 h-5 motion-safe:transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
+        <Link
+          to="/consultation/"
+          onClick={() => trackCta('home_closing', 'Book a consultation', '/consultation/')}
+          className={`inline-flex items-center min-h-12 px-6 rounded-lg border border-white/70 text-white font-semibold hover:bg-white/10 active:translate-y-px motion-safe:transition-colors ${focus}`}
+        >
+          Book a consultation
+        </Link>
         <a
           href={`mailto:${SITE.email}`}
           onClick={() => trackCta('home_closing', 'Email', `mailto:${SITE.email}`)}
