@@ -6,7 +6,7 @@ import PaymentPanel from '../components/consultation/PaymentPanel';
 import { useSeo } from '../hooks/useSeo';
 import { useDarkModeContext } from '../context/DarkModeContext';
 import { SITE, canonicalUrl, ID } from '../data/site';
-import { CAL_LINK, CONSULTATION, formatRinggit, totalFor } from '../data/consultation';
+import { CAL_LINK, CONSULTATION, feeFor, formatRinggit } from '../data/consultation';
 import { breadcrumbNode, logoNode, organizationNode, webPageNode, webSiteNode } from '../lib/schema';
 
 // /consultation/ — book and pay for a paid IT consultation.
@@ -107,13 +107,13 @@ const ConsultationPage = () => {
                         {hours} {hours === 1 ? 'hour' : 'hours'}
                         {hours === CONSULTATION.minHours && <span className="text-slate-500 dark:text-slate-400"> (minimum)</span>}
                       </th>
-                      <td className="py-2 text-right font-semibold text-slate-900 dark:text-white">{formatRinggit(totalFor(hours))}</td>
+                      <td className="py-2 text-right font-semibold text-slate-900 dark:text-white">{formatRinggit(feeFor(hours))} + {CONSULTATION.sstRate * 100}% SST</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                Includes {CONSULTATION.sstRate * 100}% SST. Paid by bank transfer within {CONSULTATION.holdHours} hours of booking. Reschedule and your payment carries over.
+                Paid by bank transfer within {CONSULTATION.holdHours} hours of booking. Reschedule and your payment carries over.
               </p>
             </div>
           </div>

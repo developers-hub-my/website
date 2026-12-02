@@ -53,11 +53,6 @@ export function sstOn(fee: number): number {
   return Math.round(fee * CONSULTATION.sstRate * 100) / 100;
 }
 
-/** What the visitor transfers: fee plus SST. */
-export function totalFor(hours: number): number {
-  const fee = feeFor(hours);
-  return fee + sstOn(fee);
-}
 
 export function formatRinggit(amount: number): string {
   return `RM ${amount.toLocaleString('en-MY', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
