@@ -13,7 +13,8 @@ import tailwindcss from '@tailwindcss/vite';
 // deploys. `emptyOutDir` is safe here precisely because it is not dist/.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  envPrefix: ['VITE_', 'CRM_INTAKE_CHANNEL_API'],
+  // Must match vite.config.ts, or the prerendered HTML and the client disagree.
+  envPrefix: ['VITE_', 'CRM_INTAKE_CHANNEL_API', 'CRM_BOOKING_API', 'CAL_LINK', 'CONSULTATION_BANK_'],
   build: {
     ssr: 'src/entry-server.tsx',
     outDir: 'dist-ssr',
