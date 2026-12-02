@@ -6,7 +6,7 @@ import PaymentPanel from '../components/consultation/PaymentPanel';
 import { useSeo } from '../hooks/useSeo';
 import { useDarkModeContext } from '../context/DarkModeContext';
 import { SITE, canonicalUrl, ID } from '../data/site';
-import { CAL_LINK, CONSULTATION, feeFor, formatRinggit } from '../data/consultation';
+import { CAL_LINK, CONSULTATION, formatRinggit, totalFor } from '../data/consultation';
 import { breadcrumbNode, logoNode, organizationNode, webPageNode, webSiteNode } from '../lib/schema';
 
 // /consultation/ — book and pay for a paid IT consultation.
@@ -16,7 +16,7 @@ import { breadcrumbNode, logoNode, organizationNode, webPageNode, webSiteNode } 
 // is read in an effect so the prerendered HTML never depends on the query.
 
 const TITLE = 'Book an IT Consultation | Developers Hub';
-const DESCRIPTION = `Book a paid IT consultation with ${SITE.legalName}: from ${formatRinggit(CONSULTATION.ratePerHour)} an hour, minimum one hour, on Google Meet, paid by bank transfer.`;
+const DESCRIPTION = `Book a paid IT consultation with ${SITE.legalName}: ${formatRinggit(CONSULTATION.ratePerHour)} an hour plus SST, minimum one hour, on Google Meet, paid by bank transfer.`;
 
 const EXPECT = [
   'From one hour on Google Meet, with a DevHub consultant. Book longer for a deeper review.',
@@ -78,7 +78,7 @@ const ConsultationPage = () => {
     <PageShell
       crumbs={crumbs}
       title="Book an IT Consultation"
-      lede={`A paid working session to review a system, choose between technical options, or assess a build someone else delivered. ${formatRinggit(CONSULTATION.ratePerHour)} an hour, minimum one hour, on Google Meet, paid by bank transfer.`}
+      lede={`A paid working session to review a system, choose between technical options, or assess a build someone else delivered. ${formatRinggit(CONSULTATION.ratePerHour)} an hour plus ${CONSULTATION.sstRate * 100}% SST, minimum one hour, on Google Meet, paid by bank transfer.`}
     >
       {slot ? (
         <PaymentPanel slot={slot} />
@@ -107,13 +107,13 @@ const ConsultationPage = () => {
                         {hours} {hours === 1 ? 'hour' : 'hours'}
                         {hours === CONSULTATION.minHours && <span className="text-slate-500 dark:text-slate-400"> (minimum)</span>}
                       </th>
-                      <td className="py-2 text-right font-semibold text-slate-900 dark:text-white">{formatRinggit(feeFor(hours))}</td>
+                      <td className="py-2 text-right font-semibold text-slate-900 dark:text-white">{formatRinggit(totalFor(hours))}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                Paid by bank transfer within {CONSULTATION.holdHours} hours of booking. Reschedule and your payment carries over.
+                Includes {CONSULTATION.sstRate * 100}% SST. Paid by bank transfer within {CONSULTATION.holdHours} hours of booking. Reschedule and your payment carries over.
               </p>
             </div>
           </div>

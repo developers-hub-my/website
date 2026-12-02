@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Check, Copy } from 'lucide-react';
-import { BANK, BOOKING_API, CONSULTATION, feeFor, formatRinggit, paymentReference } from '../../data/consultation';
-import { SITE } from '../../data/site';
+import { BANK, BOOKING_API, CONSULTATION, feeFor, formatRinggit, paymentReference, sstOn } from '../../data/consultation';
 import { checkSlip, uploadSlip } from '../../lib/booking';
 import type { BookedSlot } from './CalEmbed';
 
@@ -49,7 +48,9 @@ const CopyButton = ({ value, label }: { value: string; label: string }) => {
 const PaymentPanel = ({ slot }: { slot: BookedSlot }) => {
   const reference = paymentReference(slot.uid);
   const hours = hoursOf(slot);
-  const amount = feeFor(hours);
+  const fee = feeFor(hours);
+  const sst = sstOn(fee);
+  const amount = fee + sst;
   const when = whenOf(slot);
   const hasBank = Boolean(BANK.bankName && BANK.accountNumber);
 
@@ -101,7 +102,12 @@ const PaymentPanel = ({ slot }: { slot: BookedSlot }) => {
       <dl className="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden text-sm">
         <div className={`${row} bg-slate-50 dark:bg-slate-900/40`}>
           <dt className="text-slate-600 dark:text-slate-300">Amount</dt>
-          <dd className="text-xl font-bold text-slate-900 dark:text-white">{formatRinggit(amount)}</dd>
+          <dd className="text-right">
+            <span className="block text-xl font-bold text-slate-900 dark:text-white">{formatRinggit(amount)}</span>
+            <span className="block text-xs text-slate-500 dark:text-slate-400">
+              {formatRinggit(fee)} + {formatRinggit(sst)} SST ({CONSULTATION.sstRate * 100}%)
+            </span>
+          </dd>
         </div>
         {hasBank ? (
           <>
@@ -185,8 +191,8 @@ const PaymentPanel = ({ slot }: { slot: BookedSlot }) => {
       ) : (
         <p className="text-sm text-slate-600 dark:text-slate-300">
           Email the slip to{' '}
-          <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Payment ${reference}`)}`} className="text-blue-600 dark:text-blue-400 hover:underline">
-            {SITE.email}
+          <a href={`mailto:${CONSULTATION.financeEmail}?subject=${encodeURIComponent(`Payment ${reference}`)}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+            {CONSULTATION.financeEmail}
           </a>{' '}
           with the reference {reference} in the subject.
         </p>

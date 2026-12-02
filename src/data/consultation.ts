@@ -12,6 +12,10 @@ export const CONSULTATION = {
   lengths: [1, 1.5, 2, 3],
   /** Hours an unpaid booking holds its slot before it is released. */
   holdHours: 24,
+  /** Service tax charged on top of the fee; DevHub is SST-registered. */
+  sstRate: 0.08,
+  /** Where slips and payment questions go. */
+  financeEmail: 'finance@devhub.my',
 } as const;
 
 /**
@@ -39,8 +43,20 @@ export const BANK = {
   accountNumber: (import.meta.env.CONSULTATION_BANK_ACCOUNT as string | undefined) || undefined,
 };
 
+/** Fee before SST. */
 export function feeFor(hours: number): number {
   return CONSULTATION.ratePerHour * Math.max(hours, CONSULTATION.minHours);
+}
+
+/** SST on a fee, rounded to the sen. */
+export function sstOn(fee: number): number {
+  return Math.round(fee * CONSULTATION.sstRate * 100) / 100;
+}
+
+/** What the visitor transfers: fee plus SST. */
+export function totalFor(hours: number): number {
+  const fee = feeFor(hours);
+  return fee + sstOn(fee);
 }
 
 export function formatRinggit(amount: number): string {
