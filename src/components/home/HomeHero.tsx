@@ -34,6 +34,13 @@ const HomeHero = () => (
           >
             Explore DevHub
           </a>
+          <Link
+            to="/consultation/"
+            className={secondaryButton}
+            onClick={() => trackCta('home_hero', 'Book a consultation', '/consultation/')}
+          >
+            Book a consultation
+          </Link>
         </div>
       </div>
 
