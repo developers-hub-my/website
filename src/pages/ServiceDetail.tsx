@@ -6,6 +6,7 @@ import { useSeo } from '../hooks/useSeo';
 import { canonicalUrl, pageTitle, ID } from '../data/site';
 import { serviceBySlug } from '../data/services';
 import { technologiesForService } from '../data/technologies';
+import { trackCta } from '../lib/track';
 import {
   breadcrumbNode,
   faqPageNode,
@@ -134,13 +135,25 @@ const ServiceDetail = () => {
         <p className="mt-2 text-slate-300">
           Tell us what you are trying to build or fix, and we will tell you whether we are the right people for it.
         </p>
-        <Link
-          to="/contact/"
-          className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-slate-900 text-sm font-semibold hover:bg-slate-100 transition-colors"
-        >
-          Contact DevHub
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </Link>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {service.slug === 'it-consultation' && (
+            <Link
+              to="/consultation/"
+              onClick={() => trackCta('service_detail', 'Book a Consultation', '/consultation/')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors"
+            >
+              Book a Consultation
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          )}
+          <Link
+            to="/contact/"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-slate-900 text-sm font-semibold hover:bg-slate-100 transition-colors"
+          >
+            Contact DevHub
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </PageShell>
   );

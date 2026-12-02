@@ -1,4 +1,6 @@
+import { Link } from 'react-router';
 import { Clock, Mail, MapPin } from 'lucide-react';
+import { trackCta } from '../lib/track';
 import PageShell, { Section } from '../components/PageShell';
 import { useSeo } from '../hooks/useSeo';
 import { SITE, canonicalUrl, ID } from '../data/site';
@@ -95,6 +97,20 @@ const ContactPage = () => {
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
+      </Section>
+
+      <Section title="Book a consultation">
+        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+          Want to talk through a system, a choice of stack or a build someone else delivered?{' '}
+          <Link
+            to="/consultation/"
+            onClick={() => trackCta('contact_page', 'Book an IT consultation', '/consultation/')}
+            className="text-blue-600 dark:text-blue-400 hover:underline"
+          >
+            Book an IT consultation
+          </Link>{' '}
+          — from one hour on Google Meet, paid by bank transfer.
+        </p>
       </Section>
 
       <Section title="Send an enquiry">

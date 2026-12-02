@@ -56,6 +56,7 @@ export function routes(): string[] {
     '/about/',
     '/explore/',
     '/contact/',
+    '/consultation/',
     '/privacy/',
     '/terms/',
     '/services/',

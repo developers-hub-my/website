@@ -71,6 +71,7 @@ const lines = [
   link('/about/', 'About', 'Company background, capabilities and team.'),
   link('/explore/', 'Explore in 3D', 'An interactive 3D model of the company, its four service districts, its products and the sectors it serves.'),
   link('/contact/', 'Contact', 'Business address, email and opening hours.'),
+  link('/consultation/', 'Book an IT Consultation', 'Paid IT consultation: RM 300 an hour, minimum one hour, on Google Meet, paid by bank transfer.'),
   '',
 ];
 
