@@ -47,7 +47,8 @@ export interface TrainerPhoto {
    * never changes between builds — campaign emails embed it by absolute URL,
    * and an email already sent cannot be edited. Replace the file in place;
    * never rename it. JPEG, because Outlook and several webmail clients render
-   * neither WebP nor AVIF. Square, at least 800×800.
+   * neither WebP nor AVIF. Square, 800×800 where the source allows; never
+   * upscaled. EXIF is stripped on export (no camera or location metadata).
    */
   src: string;
   width: number;
@@ -103,6 +104,12 @@ export const PEOPLE: Person[] = [
       },
     ],
     trainer: {
+      photo: {
+        src: '/images/trainers/nasrul-hazim.jpg',
+        width: 672,
+        height: 672,
+        alt: 'Nasrul Hazim, Founder and Managing Director of Developers Hub Sdn Bhd',
+      },
       headline: 'Teaches the PHP, Laravel, Docker and AI-augmented development courses from systems he runs in production.',
       trainingSlugs: [
         'modern-php',

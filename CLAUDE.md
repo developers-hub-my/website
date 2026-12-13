@@ -312,7 +312,9 @@ SOP requires each one classified individually rather than trusting the export.
   `https://devhub.my/images/trainers/<slug>.jpg` is stable for campaign emails
   (already-sent emails cannot be edited). JPEG, not WebP/AVIF, because Outlook
   renders neither. Replace in place, never rename. Without a photo the page
-  shows initials. `check-seo.mjs` fails the build if a page references a trainer
+  shows initials. A photo can ship ahead of its profile (wan-amra.jpg does,
+  for campaign emails) — the page only appears once the `trainer` block
+  exists. `check-seo.mjs` fails the build if a page references a trainer
   photo that is not in `dist/`.
 - `trainer.links` are rendered visibly but kept out of schema `sameAs` until
   Phase 07 verifies ownership.
