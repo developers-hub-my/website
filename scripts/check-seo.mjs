@@ -185,6 +185,15 @@ for (const route of routes()) {
   if (h1s !== 1) {
     fail('h1', page, `${h1s} h1 elements, expected 1`);
   }
+
+  // Trainer photos are embedded by absolute URL in campaign emails that
+  // cannot be edited once sent, so a declared photo that is not in the build
+  // is a broken image in someone's inbox. Fail here instead.
+  for (const [, src] of html.matchAll(/src="(\/images\/trainers\/[^"]+)"/g)) {
+    if (!existsSync(join(dist, src.slice(1)))) {
+      fail('photo', page, `trainer photo ${src} is referenced but not in the build`);
+    }
+  }
 }
 
 // --- T3, the other half: determinism ---------------------------------------

@@ -34,6 +34,8 @@ import TechnologiesIndex from './pages/TechnologiesIndex';
 import TechnologyDetail from './pages/TechnologyDetail';
 import AuthorsIndex from './pages/AuthorsIndex';
 import AuthorProfile from './pages/AuthorProfile';
+import TrainersIndex from './pages/TrainersIndex';
+import TrainerProfile from './pages/TrainerProfile';
 import { canonicalUrl, ID } from './data/site';
 import { SERVICES } from './data/services';
 import { technologiesForService } from './data/technologies';
@@ -139,6 +141,10 @@ function App() {
           <Route path="/authors" element={<AuthorsIndex />} />
           <Route path="/authors/:slug" element={<AuthorProfile />} />
           <Route path="/trainings" element={<TrainingsIndex />} />
+          {/* Static segment outranks :stage, so /trainings/trainers/x never
+              reaches TrainingDetail. No stage may ever be named "trainers". */}
+          <Route path="/trainings/trainers" element={<TrainersIndex />} />
+          <Route path="/trainings/trainers/:slug" element={<TrainerProfile />} />
           <Route path="/trainings/:stage/:slug" element={<TrainingDetail />} />
           <Route path="/resources" element={<BlogIndex />} />
           <Route path="/resources/articles/:slug" element={<BlogPost />} />

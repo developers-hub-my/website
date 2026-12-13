@@ -6,7 +6,7 @@ import { takeCollectedHead, type HeadData } from './hooks/useSeo';
 import { danglingReferences } from './lib/schema';
 import { SERVICES } from './data/services';
 import { TECHNOLOGIES } from './data/technologies';
-import { PEOPLE } from './data/people';
+import { PEOPLE, TRAINERS, trainerPath } from './data/people';
 import { trainings, trainingPath } from './data/trainings';
 import { posts, blogPath } from './data/blog';
 
@@ -66,6 +66,8 @@ export function routes(): string[] {
     '/authors/',
     ...PEOPLE.map((person) => `/authors/${person.slug}/`),
     '/trainings/',
+    '/trainings/trainers/',
+    ...TRAINERS.map(trainerPath),
     ...trainings.map(trainingPath),
     '/resources/',
     ...posts.map(blogPath),
@@ -109,6 +111,9 @@ export function lastModified(): Record<string, string> {
   PEOPLE.forEach((person) => {
     map[`/authors/${person.slug}/`] = person.contentUpdated;
   });
+  TRAINERS.forEach((person) => {
+    map[trainerPath(person)] = person.contentUpdated;
+  });
   posts.forEach((post) => {
     map[blogPath(post)] = post.updated ?? post.date;
   });
@@ -119,6 +124,7 @@ export function lastModified(): Record<string, string> {
   map['/services/'] = newest(SERVICES.map((s) => s.contentUpdated)) ?? '';
   map['/technologies/'] = newest(TECHNOLOGIES.map((t) => t.contentUpdated)) ?? '';
   map['/authors/'] = newest(PEOPLE.map((p) => p.contentUpdated)) ?? '';
+  map['/trainings/trainers/'] = newest(TRAINERS.map((p) => p.contentUpdated)) ?? '';
   map['/resources/'] = newest(posts.map((p) => p.updated ?? p.date)) ?? '';
 
   return map;

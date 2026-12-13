@@ -63,6 +63,7 @@ const lines = [
   '## Knowledge',
   '',
   link('/trainings/', 'Trainings', 'Thirteen developer courses across four stages, from Foundation to Architect.'),
+  link('/trainings/trainers/', 'Our Trainers', 'The trainers who teach DevHub courses, with the courses each teaches and their track record.'),
   link('/resources/', 'Resources', 'Articles and field notes on software engineering, developer training and technology practice.'),
   link('/authors/', 'Authors', "The people who write DevHub's technical content, and the evidence behind their expertise."),
   '',

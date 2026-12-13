@@ -298,6 +298,25 @@ SOP requires each one classified individually rather than trusting the export.
   announced per run (GatherHub, once the sessions CTA returns).
 - `/classes` and `/classes/:slug` are legacy URLs that redirect to `/trainings`.
 
+### Trainers
+
+- `/trainings/trainers/` and `/trainings/trainers/:slug/` read the optional
+  `trainer` block on a `Person` in `src/data/people.ts`. A trainer is the SAME
+  Person entity as their `/authors/` profile — one `@id`, one canonical name and
+  title. Courses taught are stored once (`trainer.trainingSlugs`);
+  `trainersForTraining()` is the reverse lookup that puts "Who teaches this
+  course" on each training page.
+- `trackRecord` lines must be checkable facts (Rule 06). Nobody is added without
+  their own agreement and real profile content; no placeholder trainer.
+- Photos are `public/images/trainers/<slug>.jpg`: unhashed, so the URL
+  `https://devhub.my/images/trainers/<slug>.jpg` is stable for campaign emails
+  (already-sent emails cannot be edited). JPEG, not WebP/AVIF, because Outlook
+  renders neither. Replace in place, never rename. Without a photo the page
+  shows initials. `check-seo.mjs` fails the build if a page references a trainer
+  photo that is not in `dist/`.
+- `trainer.links` are rendered visibly but kept out of schema `sameAs` until
+  Phase 07 verifies ownership.
+
 ## GatherHub Integration (build-time only)
 
 - `scripts/fetch-gatherhub.mjs` (prebuild) bakes GatherHub event payloads into

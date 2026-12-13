@@ -15,6 +15,7 @@ const quickLinks = [
   { name: 'Services', href: '/services/' },
   { name: 'Technologies', href: '/technologies/' },
   { name: 'Trainings', href: '/trainings/' },
+  { name: 'Our Trainers', href: '/trainings/trainers/' },
   { name: 'Resources', href: '/resources/' },
   { name: 'Authors', href: '/authors/' },
   { name: 'Contact', href: '/contact/' },

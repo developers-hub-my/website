@@ -19,6 +19,8 @@ import { useSeo } from '../hooks/useSeo';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { canonicalUrl, pageTitle, ID } from '../data/site';
 import { technologiesForTraining } from '../data/technologies';
+import { trainersForTraining, trainerPath } from '../data/people';
+import TrainerPhoto from '../components/TrainerPhoto';
 import {
   breadcrumbNode,
   courseNode,
@@ -66,6 +68,7 @@ const TrainingDetail = () => {
   // and the visible links below it, so a crawler and a reader see the same
   // relationship — and each technology page already links back here.
   const technologies = training ? technologiesForTraining(training.slug) : [];
+  const trainers = training ? trainersForTraining(training.slug) : [];
 
   const canonical = training ? canonicalUrl(trainingPath(training)) : '';
   const crumbs = training
@@ -324,6 +327,33 @@ const TrainingDetail = () => {
                 ))}
               </ul>
             </section>
+
+            {/* Who teaches it — the reverse of TrainerProfile.trainingSlugs, so
+                every trainer page's course list is walkable back from here. */}
+            {trainers.length > 0 && (
+              <section className="mb-14">
+                <Eyebrow>Your trainer</Eyebrow>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-6">
+                  Who teaches this course
+                </h2>
+                <ul className="grid gap-4 sm:grid-cols-2">
+                  {trainers.map((person) => (
+                    <li key={person.slug}>
+                      <Link
+                        to={trainerPath(person)}
+                        className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition-shadow"
+                      >
+                        <TrainerPhoto person={person} className="w-14 h-14 rounded-full text-lg shrink-0" />
+                        <span>
+                          <span className="block font-semibold text-gray-900 dark:text-white">{person.name}</span>
+                          <span className="block text-sm text-gray-500 dark:text-gray-400">{person.jobTitle}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {/* The technologies this course teaches, linked. The same list is
                 the Course node's `about`, and each technology page lists this
