@@ -1,3 +1,5 @@
+import { posts } from './blog';
+
 // Real people who publish under their own name on this site.
 //
 // Phase 11 rule 06: never invent an author. No "Editorial Team" byline stands
@@ -153,7 +155,60 @@ export const PEOPLE: Person[] = [
     ],
     contentUpdated: '2026-09-29',
   },
+  {
+    // Everything below is taken from Wan Amra's own site,
+    // https://wanamra.laravel.cloud (read 13 Dec 2026), plus her DevHub role.
+    // Nothing is added that her site does not state.
+    slug: 'wan-amra',
+    name: 'Wan Amra',
+    jobTitle: 'Associate Trainer, Developers Hub Sdn Bhd',
+    bio:
+      'Wan Amra is a Laravel-focused software engineer and system integrator in Malaysia, and an associate trainer with Developers Hub. Her work covers Laravel application development, system integration and product delivery on operational platforms for parking, fuel management and business licensing.',
+    knowsAbout: [
+      {
+        technologySlug: 'laravel',
+        evidence:
+          'Built the Laravel platforms in her published case studies: an enterprise parking platform, an RFID fueling integration and a multi-agency digital licensing platform.',
+      },
+      {
+        technologySlug: 'php',
+        evidence: 'Software engineer on an enterprise parking platform built with Laravel, PHP and MySQL.',
+      },
+    ],
+    trainer: {
+      photo: {
+        src: '/images/trainers/wan-amra.jpg',
+        width: 800,
+        height: 800,
+        alt: 'Wan Amra, Associate Trainer at Developers Hub Sdn Bhd',
+      },
+      headline:
+        'Laravel engineer and system integrator who has delivered integration-heavy platforms for parking, fuel management and business licensing.',
+      // Set once the course she teaches has a page in trainings.ts.
+      trainingSlugs: [],
+      trackRecord: [
+        'Software Engineer and System Integrator on an enterprise parking platform built with Laravel, PHP, MySQL and REST APIs (2024).',
+        'Software Engineer and Integration Lead on an RFID-based fueling integration for an enterprise fuel management system (2023).',
+        'Software Engineer and Product Delivery Lead on a multi-module, multi-agency digital licensing platform, covering system integration, data migration and a payment gateway (2024).',
+        'Publishes engineering case studies and essays on maintainable Laravel and AI-assisted development.',
+      ],
+      links: [
+        { label: 'wanamra.laravel.cloud', url: 'https://wanamra.laravel.cloud/' },
+        { label: 'Engineering case studies', url: 'https://wanamra.laravel.cloud/engineering' },
+      ],
+    },
+    contentUpdated: '2026-12-13',
+  },
 ];
+
+/**
+ * People with at least one published post. Only they get an /authors/ page:
+ * the authors hub says everything on the site carries its writer's name, so a
+ * trainer who has not written here is not listed there.
+ */
+export const AUTHORS = PEOPLE.filter((person) => posts.some((post) => post.author === person.name));
+
+export const isAuthor = (person: Pick<Person, 'name'>) => AUTHORS.some((author) => author.name === person.name);
 
 /** People registered with DevHub as trainers, in listing order. */
 export const TRAINERS = PEOPLE.filter(
@@ -168,6 +223,14 @@ export const trainersForTraining = (trainingSlug: string) =>
 
 /** Trailing slash included — rule C4 allows no redirect hops. */
 export const trainerPath = (person: Pick<Person, 'slug'>) => `/trainings/trainers/${person.slug}/`;
+
+/**
+ * The page that describes a person: their author profile if they write here,
+ * otherwise their trainer profile. The @id stays ID.person either way — it is
+ * an identifier, and changing it would break entity identity.
+ */
+export const profilePath = (person: Person) =>
+  isAuthor(person) || !person.trainer ? `/authors/${person.slug}/` : trainerPath(person);
 
 export const personBySlug = (slug: string): Person | undefined =>
   PEOPLE.find((person) => person.slug === slug);

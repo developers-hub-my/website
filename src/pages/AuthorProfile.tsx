@@ -4,7 +4,7 @@ import PageShell, { Section } from '../components/PageShell';
 import NotFound from './NotFound';
 import { useSeo } from '../hooks/useSeo';
 import { canonicalUrl, pageTitle, ID } from '../data/site';
-import { personBySlug, trainerPath } from '../data/people';
+import { isAuthor, personBySlug, trainerPath } from '../data/people';
 import { technologyBySlug } from '../data/technologies';
 import { blogPath, posts } from '../data/blog';
 import {
@@ -26,7 +26,8 @@ import {
 
 const AuthorProfile = () => {
   const { slug } = useParams<{ slug: string }>();
-  const person = slug ? personBySlug(slug) : undefined;
+  const found = slug ? personBySlug(slug) : undefined;
+  const person = found && isAuthor(found) ? found : undefined;
 
   const written = person ? posts.filter((post) => post.author === person.name) : [];
   const technologies = (person?.knowsAbout ?? [])
