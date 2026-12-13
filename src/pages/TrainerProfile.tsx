@@ -5,7 +5,7 @@ import TrainerPhoto from '../components/TrainerPhoto';
 import NotFound from './NotFound';
 import { useSeo } from '../hooks/useSeo';
 import { canonicalUrl, pageTitle, ID } from '../data/site';
-import { trainerBySlug, trainerPath } from '../data/people';
+import { isAuthor, trainerBySlug, trainerPath } from '../data/people';
 import { STAGES, trainings, trainingPath } from '../data/trainings';
 import { technologyBySlug } from '../data/technologies';
 import { blogPath, posts } from '../data/blog';
@@ -97,7 +97,7 @@ const TrainerProfile = () => {
                 <li key={link.url}>
                   <a
                     href={link.url}
-                    rel="noopener me"
+                    rel="noopener"
                     target="_blank"
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400"
                   >
@@ -194,10 +194,14 @@ const TrainerProfile = () => {
 
       <p className="mt-12 text-sm text-slate-600 dark:text-slate-400">
         See also{' '}
-        <Link to={`/authors/${person.slug}/`} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-          {person.name}’s author profile
-        </Link>{' '}
-        and{' '}
+        {isAuthor(person) && (
+          <>
+            <Link to={`/authors/${person.slug}/`} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              {person.name}’s author profile
+            </Link>{' '}
+            and{' '}
+          </>
+        )}
         <Link to="/trainings/trainers/" className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
           all DevHub trainers
         </Link>

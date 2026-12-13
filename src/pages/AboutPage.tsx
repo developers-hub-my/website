@@ -4,7 +4,7 @@ import PageShell, { Section } from '../components/PageShell';
 import { useSeo } from '../hooks/useSeo';
 import { SITE, canonicalUrl, ID } from '../data/site';
 import { SERVICES } from '../data/services';
-import { PEOPLE } from '../data/people';
+import { PEOPLE, profilePath } from '../data/people';
 import { technologiesForService } from '../data/technologies';
 import {
   breadcrumbNode,
@@ -100,7 +100,7 @@ const AboutPage = () => {
           {PEOPLE.map((person) => (
             <li key={person.slug} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
               <Link
-                to={`/authors/${person.slug}/`}
+                to={profilePath(person)}
                 className="font-semibold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
               >
                 {person.name}

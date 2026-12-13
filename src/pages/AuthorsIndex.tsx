@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import PageShell from '../components/PageShell';
 import { useSeo } from '../hooks/useSeo';
 import { canonicalUrl } from '../data/site';
-import { PEOPLE } from '../data/people';
+import { AUTHORS } from '../data/people';
 import {
   breadcrumbNode,
   logoNode,
@@ -38,7 +38,7 @@ const AuthorsIndex = () => {
         name: 'Authors | DevHub Malaysia',
         description: "The people who write Developers Hub's technical content.",
       }),
-      ...PEOPLE.map(personNode),
+      ...AUTHORS.map(personNode),
       breadcrumbNode(canonical, crumbs),
     ],
   });
@@ -50,7 +50,7 @@ const AuthorsIndex = () => {
       lede="Everything published on this site carries the name of the person who wrote it. These are those people, with the work that backs up what each of them claims to know."
     >
       <ul className="space-y-4">
-        {PEOPLE.map((person) => (
+        {AUTHORS.map((person) => (
           <li key={person.slug}>
             <Link
               to={`/authors/${person.slug}/`}

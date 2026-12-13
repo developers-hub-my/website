@@ -19,7 +19,7 @@
 import { ID, SITE, SITE_URL, canonicalUrl } from '../data/site';
 import { SERVICES, type Service } from '../data/services';
 import { TECHNOLOGIES, technologiesForService, type Technology } from '../data/technologies';
-import { PEOPLE, type Person } from '../data/people';
+import { PEOPLE, profilePath, type Person } from '../data/people';
 
 /** A reference to a node defined elsewhere in the same graph (R4). */
 export const ref = (id: string) => ({ '@id': id });
@@ -249,7 +249,7 @@ export function personNode(person: Person): SchemaNode {
     '@type': 'Person',
     '@id': ID.person(person.slug),
     name: person.name,
-    url: canonicalUrl(`/authors/${person.slug}`),
+    url: canonicalUrl(profilePath(person)),
     jobTitle: person.jobTitle,
     description: person.bio,
     // The same stable JPEG the trainer page and campaign emails use.

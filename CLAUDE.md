@@ -316,6 +316,12 @@ SOP requires each one classified individually rather than trusting the export.
   for campaign emails) — the page only appears once the `trainer` block
   exists. `check-seo.mjs` fails the build if a page references a trainer
   photo that is not in `dist/`.
+- Only people with a published post (`AUTHORS`) get an `/authors/` page. A
+  trainer who has not written here is linked via `profilePath()` to their
+  trainer page instead; their `@id` stays `ID.person(slug)` regardless.
+- Wan Amra's profile is sourced only from her own site, wanamra.laravel.cloud.
+  Her `trainingSlugs` is empty because the course she teaches (the GatherHub
+  workshop "AI-Augmented Laravel Development") has no page in `trainings.ts`.
 - `trainer.links` are rendered visibly but kept out of schema `sameAs` until
   Phase 07 verifies ownership.
 
