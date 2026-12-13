@@ -30,7 +30,52 @@ export interface Person {
    * entities so `knowsAbout` can reference them by @id rather than as strings.
    */
   knowsAbout: { technologySlug: string; evidence: string }[];
+  /**
+   * Present only for people registered with DevHub as trainers. A trainer is
+   * the SAME Person entity as an author — one @id, one canonical name and
+   * title — with a second public page at /trainings/trainers/<slug>/.
+   */
+  trainer?: TrainerProfile;
   contentUpdated: string;
+}
+
+export interface TrainerPhoto {
+  /**
+   * Stable, unhashed public path: /images/trainers/<slug>.jpg.
+   *
+   * It lives in public/ (copied verbatim, never fingerprinted) so the URL
+   * never changes between builds — campaign emails embed it by absolute URL,
+   * and an email already sent cannot be edited. Replace the file in place;
+   * never rename it. JPEG, because Outlook and several webmail clients render
+   * neither WebP nor AVIF. Square, 800×800 where the source allows; never
+   * upscaled. EXIF is stripped on export (no camera or location metadata).
+   */
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export interface TrainerProfile {
+  /** One line for the listing card: what this trainer is credible on. */
+  headline: string;
+  /**
+   * Courses this person teaches. Stored here only; `trainersForTraining()` is
+   * the reverse lookup, so the two directions cannot drift.
+   */
+  trainingSlugs: string[];
+  /**
+   * Checkable facts only — Rule 06. Each line must be something a sceptical
+   * reader could verify: a repo, a package count, a system in production.
+   */
+  trackRecord: string[];
+  /** Omitted until the person supplies one; the page shows initials instead. */
+  photo?: TrainerPhoto;
+  /**
+   * Visible profile links. Kept OUT of the schema `sameAs` until Phase 07
+   * verifies ownership; listing a link for readers is not an identity claim.
+   */
+  links?: { label: string; url: string }[];
 }
 
 export const PEOPLE: Person[] = [
@@ -58,7 +103,36 @@ export const PEOPLE: Person[] = [
         evidence: 'Author of "The Universal AI Coding Agent Formula"; teaches three courses covering AI-augmented development.',
       },
     ],
-    contentUpdated: '2026-09-01',
+    trainer: {
+      photo: {
+        src: '/images/trainers/nasrul-hazim.jpg',
+        width: 672,
+        height: 672,
+        alt: 'Nasrul Hazim, Founder and Managing Director of Developers Hub Sdn Bhd',
+      },
+      headline: 'Teaches the PHP, Laravel, Docker and AI-augmented development courses from systems he runs in production.',
+      trainingSlugs: [
+        'modern-php',
+        'docker-fundamentals',
+        'laravel-livewire',
+        'augmented-developer',
+        'claude-code-mcp-laravel',
+        'ai-augmented-architecture',
+      ],
+      // Every line below is already stated elsewhere on this site (the
+      // trainings catalogue proof points and the people/technology evidence).
+      // Keep it that way: a new claim goes in only with its evidence.
+      trackRecord: [
+        'Founded Developers Hub Sdn Bhd in 2020 and leads its engineering and training work.',
+        'Maintains 20+ open-source Laravel packages.',
+        'Has published 30+ Claude skills; every Augmented Developer demo runs from his own production repositories.',
+        'Runs 47 MCP tools in production, with agents reading real system state and writes behind a human gate.',
+        'Runs Keycloak-based SSO and central identity in production on a university-scale IAM platform.',
+        'Runs 60+ repositories on written architecture conventions.',
+        'Wrote the three companion ebooks behind the Modern PHP course: OOP in PHP, SOLID Principles in PHP and Design Patterns in PHP.',
+      ],
+    },
+    contentUpdated: '2026-12-13',
   },
   {
     slug: 'zulfaizal-azly',
@@ -80,6 +154,20 @@ export const PEOPLE: Person[] = [
     contentUpdated: '2026-09-29',
   },
 ];
+
+/** People registered with DevHub as trainers, in listing order. */
+export const TRAINERS = PEOPLE.filter(
+  (person): person is Person & { trainer: TrainerProfile } => Boolean(person.trainer),
+);
+
+export const trainerBySlug = (slug: string) => TRAINERS.find((person) => person.slug === slug);
+
+/** Reverse lookup over `TrainerProfile.trainingSlugs`. */
+export const trainersForTraining = (trainingSlug: string) =>
+  TRAINERS.filter((person) => person.trainer.trainingSlugs.includes(trainingSlug));
+
+/** Trailing slash included — rule C4 allows no redirect hops. */
+export const trainerPath = (person: Pick<Person, 'slug'>) => `/trainings/trainers/${person.slug}/`;
 
 export const personBySlug = (slug: string): Person | undefined =>
   PEOPLE.find((person) => person.slug === slug);

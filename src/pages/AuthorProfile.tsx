@@ -4,7 +4,7 @@ import PageShell, { Section } from '../components/PageShell';
 import NotFound from './NotFound';
 import { useSeo } from '../hooks/useSeo';
 import { canonicalUrl, pageTitle, ID } from '../data/site';
-import { personBySlug } from '../data/people';
+import { personBySlug, trainerPath } from '../data/people';
 import { technologyBySlug } from '../data/technologies';
 import { blogPath, posts } from '../data/blog';
 import {
@@ -74,6 +74,13 @@ const AuthorProfile = () => {
   return (
     <PageShell crumbs={crumbs} title={person.name} lede={person.bio}>
       <p className="-mt-2 text-sm font-medium text-blue-600 dark:text-blue-400">{person.jobTitle}</p>
+      {person.trainer && (
+        <p className="mt-2 text-sm">
+          <Link to={trainerPath(person)} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+            Trainer profile and courses taught
+          </Link>
+        </p>
+      )}
 
       <Section title="Expertise, and the evidence for it">
         <ul className="space-y-4">

@@ -121,6 +121,13 @@ const TrainingsIndex = () => {
             production software daily — take the stage you need today, come back for the next
             as your craft matures.
           </p>
+          <Link
+            to="/trainings/trainers/"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+          >
+            Meet our trainers
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
 
         {/* Featured — flagship taster */}

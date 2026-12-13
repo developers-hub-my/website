@@ -252,6 +252,8 @@ export function personNode(person: Person): SchemaNode {
     url: canonicalUrl(`/authors/${person.slug}`),
     jobTitle: person.jobTitle,
     description: person.bio,
+    // The same stable JPEG the trainer page and campaign emails use.
+    image: person.trainer?.photo ? `${SITE_URL}${person.trainer.photo.src}` : undefined,
     worksFor: ref(ID.organization),
     knowsAbout: person.knowsAbout.map((entry) => ref(ID.technology(entry.technologySlug))),
     // sameAs omitted until Phase 07 verifies profile ownership.
